@@ -1,12 +1,22 @@
 import numpy as np
 import variables
 
-# funcion mostrar_instrucciones()
 def mostrar_instrucciones():
+    """
+    Muestra las instrucciones del juego
+    """
     print(variables.M_INSTRUCCIONES)
 
-# funcion validar_coordenadas(entrada)
 def validar_coordenadas(entrada):
+    """
+    Comprueba el formato y rango de las coordenadas
+
+    Args:
+        entrada (str): Coordenadas introducidas por el jugador, separadas por un espacio
+
+    Returns:
+        tuple or None: Fila y columna si son válidas, o None si la entrada es incorrecta
+    """
     #leer la entrada comprobando que solo se han metido dos coordenadas y que son numeros entre 0 y 9
     coordenadas = entrada.split()
 
@@ -25,8 +35,14 @@ def validar_coordenadas(entrada):
         return None
     return (x,y)
 
-#funcion pedir_coordenadas()
+
 def pedir_coordenadas():
+    """
+    Solicita coordenadas al jugador hasta obtener una entrada válida
+
+    Returns: 
+        tuple: Fila y columna del disparo
+    """
     while True: #se repite hasta salir de la funcion porque las coordenadas son validas
         entrada = input(variables.M_INPUT)
         coordenadas = validar_coordenadas(entrada)
@@ -35,8 +51,17 @@ def pedir_coordenadas():
         else:
             print(variables.M_ERROR)
 
-#funcion disparo_maquina(tablero_rival)
+
 def disparo_maquina(tablero_rival):
+    """
+    Genera coordenadas aleatorias sin repetir disparos
+
+    Args:
+        tablero_rival(Tablero): Tablero del jugador que recibirá el disparo
+
+    Returns:
+        tuple: Fila y columna del disparo
+    """
     while True:
         x = np.random.randint(0, variables.TAMANO_TABLERO)
         y = np.random.randint(0, variables.TAMANO_TABLERO)
