@@ -1,8 +1,26 @@
 import numpy as np
 import variables
-#CLASE TABLERO
+
 class Tablero:
+
+    """
+    Representa el tablero de un jugador
+
+    Atributos:
+        id_jugador (str): Identificador del jugador
+        tamano (int): Dimensión del tablero
+        barcos(dict): Barcos y sus esloras
+        tablero(np.darray): Barcos y disparos recibidos
+        disparos(np.darray): Disparos recibidos sin mostrar lor barcos restantes
+    """
+
     def __init__(self, id_jugador):
+        """
+        Inicializa un tablero en un juego vacío
+
+        Args:
+            id_jugador (str): Identificador del jugador
+        """
         self.tamano = variables.TAMANO_TABLERO
         self.barcos = variables.BARCOS.copy()
         self.id_jugador = id_jugador
@@ -10,6 +28,9 @@ class Tablero:
         self.disparos = np.full((self.tamano, self.tamano), variables.AGUA)
 
     def colocar_barcos(self):
+        """
+        Coloca los barcos aleatoriamente en el tablero, evitando solapamientos y posiciones fuera del tablero
+        """
         for eslora in self.barcos.values():
             colocado = False
 
@@ -47,6 +68,12 @@ class Tablero:
                     colocado = True
 
     def quedan_barcos(self):
+        """
+        Comprueba si quedan barcos sin tocar
+
+        Returns:
+            bool: True si quedan barcos, False si no
+        """
         comparacion = self.tablero == variables.BARCO
         if comparacion.any():
             return True
@@ -54,6 +81,16 @@ class Tablero:
             return False
 
     def recibir_disparo(self, fila, columna):
+        """
+        Procesa un disparo y actualiza ambos arrays (tablero con barcos y tablero de disparos)
+
+        Args:
+            fila (int): Fila del disparo
+            columna (int): Columna del disparo
+        
+        Returns:
+            str: Resultado del disparo: tocado, agua, repetido, invalido
+        """
         if not (0 <= fila < self.tamano and 0 <= columna < self.tamano):
             return variables.RESULTADO_INVALIDO
         if self.disparos[fila, columna] == variables.AGUA_DISPARADA or self.disparos[fila, columna] == variables.TOCADO:
@@ -68,6 +105,12 @@ class Tablero:
             return variables.RESULTADO_AGUA
 
     def mostrar(self, ocultar_barcos = False):
+        """
+        Muestra el tablero del jugador
+
+        Args:
+            ocultar_barcos (bool): Indica si deben ocultarse los barcos (por defecto: False)
+        """
         if ocultar_barcos:
             print(self.disparos)
         else:
