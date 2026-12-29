@@ -55,17 +55,17 @@ class Tablero:
 
     def recibir_disparo(self, fila, columna):
         if not (0 <= fila < self.tamano and 0 <= columna < self.tamano):
-            return "invalido"
+            return variables.RESULTADO_INVALIDO
         if self.disparos[fila, columna] == variables.AGUA_DISPARADA or self.disparos[fila, columna] == variables.TOCADO:
-            return "repetido"
+            return variables.RESULTADO_REPETIDO
         if self.tablero[fila, columna] == variables.BARCO:
             self.tablero[fila, columna] = variables.TOCADO
             self.disparos[fila, columna] = variables.TOCADO
-            return "tocado"
+            return variables.RESULTADO_TOCADO
         elif self.tablero[fila, columna] == variables.AGUA:
             self.tablero[fila, columna] = variables.AGUA_DISPARADA
             self.disparos[fila, columna] = variables.AGUA_DISPARADA
-            return "agua"
+            return variables.RESULTADO_AGUA
 
     def mostrar(self, ocultar_barcos = False):
         if ocultar_barcos:
