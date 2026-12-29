@@ -31,10 +31,10 @@ class Tablero:
 
                 posicion_valida = True
                 for x,y in coordenadas:
-                    if not 0 <= x <= self.tamano:
+                    if not 0 <= x < self.tamano:
                         posicion_valida = False
                         break
-                    if not 0 <= y <= self.tamano:
+                    if not 0 <= y < self.tamano:
                         posicion_valida = False
                         break
                     if self.tablero[x,y] != variables.AGUA:
