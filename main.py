@@ -23,7 +23,9 @@ while True:
     if turno == 0:
         print(variables.M_TURNO, jugador.id_jugador)
 
+        print(variables.M_TABLERO_JUGADOR)
         jugador.mostrar()
+        print(variables.M_TABLERO_MAQUINA)
         maquina.mostrar(ocultar_barcos = True)
 
         fila, columna = funciones.pedir_coordenadas()

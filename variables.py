@@ -39,6 +39,8 @@ M_INSTRUCCIONES = """
 - Si fallas, el turno pasa a tu rival
 - Gana quien consiga destruir toda la flota enemiga
 """
+M_TABLERO_JUGADOR = "----- TABLERO JUGADOR -----"
+M_TABLERO_MAQUINA = "----- TABLERO MAQUINA -----"
 M_TURNO = "Turno de: "
 M_TOCADO = "Tocado!"
 M_AGUA = "Agua"
