@@ -25,6 +25,12 @@ TOCADO = "X" #barco disparado
 #Orientaciones
 ORIENTACIONES = ["N","S","E","O"]
 
+#Posibles resultados ante un disparo
+RESULTADO_TOCADO = "tocado"
+RESULTADO_AGUA = "agua"
+RESULTADO_REPETIDO = "repetido"
+RESULTADO_INVALIDO = "invalido"
+
 #Mensajes fijos
 M_INICIO = "Bienvenido a HUNDIR LA FLOTA"
 M_INSTRUCCIONES = """
@@ -33,8 +39,10 @@ M_INSTRUCCIONES = """
 - Si fallas, el turno pasa a tu rival
 - Gana quien consiga destruir toda la flota enemiga
 """
+M_TURNO = "Turno de: "
 M_TOCADO = "Tocado!"
 M_AGUA = "Agua"
+M_DISPARO = "Has disparado a: "
 M_REPETIDO = "Ya has disparado a esa casilla"
 M_ERROR = "Coordenadas no válidas, vuelve a intentarlo"
 M_VICTORIA = "Enhorabuena! Has ganado"
