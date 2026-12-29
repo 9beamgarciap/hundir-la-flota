@@ -27,9 +27,16 @@ ORIENTACIONES = ["N","S","E","O"]
 
 #Mensajes fijos
 M_INICIO = "Bienvenido a HUNDIR LA FLOTA"
+M_INSTRUCCIONES = """
+- Introduce las coordenadas del disparo separadas por un espacio
+- Si aciertas, vuelves a disparar
+- Si fallas, el turno pasa a tu rival
+- Gana quien consiga destruir toda la flota enemiga
+"""
 M_TOCADO = "Tocado!"
 M_AGUA = "Agua"
 M_REPETIDO = "Ya has disparado a esa casilla"
 M_ERROR = "Coordenadas no válidas, vuelve a intentarlo"
 M_VICTORIA = "Enhorabuena! Has ganado"
 M_DERROTA = "La máquina ha hundido tu flota"
+M_INPUT = "Introduce las coordenadas de disparo (dos numeros separados por un espacio): "
